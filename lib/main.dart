@@ -12,7 +12,7 @@ ItemAsiCoffee bebida1 = ItemAsiCoffee(
 ItemAsiCoffee bebida2 = ItemAsiCoffee(
   "Café expresso",
   5.00,
-  "https://www.dondeir.com/wp-content/uploads/2024/02/5-formas-de-tomar-cafe-espresso-aprende.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Espresso_in_Asmara.jpg/960px-Espresso_in_Asmara.jpg",
   "Bebida",
 );
 
@@ -26,7 +26,7 @@ ItemAsiCoffee doce1 = ItemAsiCoffee(
 ItemAsiCoffee doce2 = ItemAsiCoffee(
   "Cheesecake",
   8.00,
-  "https://images.aws.nestle.recipes/original/8401f54942f9e238ccc0afcb6ed21270_cheesecake-morangos-receitas-consumidor.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Baked_cheesecake_with_raspberries_and_blueberries.jpg/960px-Baked_cheesecake_with_raspberries_and_blueberries.jpg",
   "Doce",
 );
 
@@ -40,7 +40,7 @@ ItemAsiCoffee salgado1 = ItemAsiCoffee(
 ItemAsiCoffee salgado2 = ItemAsiCoffee(
   "Kit pão de queijo",
   12.00,
-  "https://essareceitafunciona.com.br/wp-content/uploads/2022/07/Pao-de-queijo-Essa-Receita-Funciona-9.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/P%C3%A3o_de_queijo.jpg/960px-P%C3%A3o_de_queijo.jpg",
   "Salgado",
 );
 
