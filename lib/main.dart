@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'item_asicoffee.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 ItemAsiCoffee bebida1 = ItemAsiCoffee(
   "Cappuccino",
@@ -63,8 +64,61 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
-          title: Text("AsiCoffee")
-        )
+          title: Text(
+            "AsiCoffee",
+            style: GoogleFonts.pacifico(),
+          ),
+        ),
+
+        body: ListView.builder(
+          itemCount: cardapio.length,
+          itemBuilder: (context, index) {
+
+            final item = cardapio[index];
+
+            return Padding(
+              padding: const EdgeInsets.all(10),
+
+              child: Row(
+                children: [
+
+                  Image.network(
+                    item.urlImagem,
+                    width: 80,
+                    height: 80,
+                    fit: BoxFit.cover,
+                  ),
+
+                  const SizedBox(width: 10),
+
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+
+                        Text(
+                          item.nome,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        Text(item.categoria),
+
+                        Text(
+                          "R\$ ${item.preco.toStringAsFixed(2)}",
+                          style: const TextStyle(
+                            color: Colors.green,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
