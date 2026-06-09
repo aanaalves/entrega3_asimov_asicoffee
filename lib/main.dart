@@ -73,52 +73,65 @@ class MyApp extends StatelessWidget {
         body: ListView.builder(
           itemCount: cardapio.length,
           itemBuilder: (context, index) {
-
-            final item = cardapio[index];
-
-            return Padding(
-              padding: const EdgeInsets.all(10),
-
-              child: Row(
-                children: [
-
-                  Image.network(
-                    item.urlImagem,
-                    width: 80,
-                    height: 80,
-                    fit: BoxFit.cover,
-                  ),
-
-                  const SizedBox(width: 10),
-
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-
-                        Text(
-                          item.nome,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-
-                        Text(item.categoria),
-
-                        Text(
-                          "R\$ ${item.preco.toStringAsFixed(2)}",
-                          style: const TextStyle(
-                            color: Colors.green,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            );
+            return ItemCard(item:cardapio[index]);
           },
         ),
+      ),
+    );
+  }
+}
+
+class ItemCard extends StatefulWidget {
+  final ItemAsiCoffee item;
+
+  const ItemCard({super.key, required this.item});
+
+  @override
+  State<ItemCard> createState() => _ItemCardState();
+}
+
+class _ItemCardState extends State<ItemCard> {
+  bool isFavorite = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.item;
+
+    return Padding(
+      padding: const EdgeInsets.all(10),
+      child: Row(
+        children: [
+          Image.network(
+            item.urlImagem,
+            width: 80,
+            height: 80,
+          ),
+
+          const SizedBox(width: 10),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(item.nome),
+                Text(item.categoria),
+                Text("R\$ ${item.preco.toStringAsFixed(2)}"),
+              ],
+            ),
+          ),
+
+          IconButton(
+            icon: Icon(
+              isFavorite ? Icons.favorite : Icons.favorite_border,
+              color: isFavorite ? Colors.red : Colors.grey,
+            ),
+            onPressed: () {
+              setState(() {
+                isFavorite = !isFavorite;
+              });
+            },
+          ),
+        ],
       ),
     );
   }
